@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-head">
+        <h2>Create Event</h2>
+        <a class="button button-secondary" href="/events">Back to events</a>
+    </div>
+
+    {% if errors.len() > 0 %}
+    <div class="alert">
+        {% for error in errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form class="form-grid" method="post" action="/events">
+        <div class="field">
+            <label for="name">Event Name</label>
+            <input id="name" name="name" value="{{ form.name }}" required>
+        </div>
+        <div class="field">
+            <label for="location">Location</label>
+            <input id="location" name="location" value="{{ form.location }}" required>
+        </div>
+        <div class="field">
+            <label for="event_date">Event Date</label>
+            <input id="event_date" name="event_date" type="date" value="{{ form.event_date }}" required>
+        </div>
+        <div class="field">
+            <label for="start_time">Start Time</label>
+            <input id="start_time" name="start_time" type="time" value="{{ form.start_time }}" required>
+        </div>
+        <div class="field">
+            <label for="end_time">End Time</label>
+            <input id="end_time" name="end_time" type="time" value="{{ form.end_time }}" required>
+        </div>
+        <div class="field field-wide">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5" required>{{ form.description }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">Save Event</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

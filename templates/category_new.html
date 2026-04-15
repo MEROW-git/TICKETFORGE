@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-head">
+        <h2>Create Category</h2>
+        <a class="button button-secondary" href="/categories">Back to categories</a>
+    </div>
+
+    {% if errors.len() > 0 %}
+    <div class="alert">
+        {% for error in errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if has_events %}
+    <form class="form-grid" method="post" action="/categories">
+        <div class="field">
+            <label for="event_id">Event</label>
+            <select id="event_id" name="event_id" required>
+                <option value="0">Choose an event</option>
+                {% for event in events %}
+                <option value="{{ event.id }}" {% if form.event_id == event.id %}selected{% endif %}>{{ event.display_name() }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="name">Category Name</label>
+            <input id="name" name="name" value="{{ form.name }}" required>
+        </div>
+        <div class="field">
+            <label for="price">Price</label>
+            <input id="price" name="price" value="{{ form.price }}" placeholder="25.00" required>
+        </div>
+        <div class="field">
+            <label for="quantity_limit">Quantity Limit</label>
+            <input id="quantity_limit" name="quantity_limit" value="{{ form.quantity_limit }}" placeholder="100" required>
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">Save Category</button>
+        </div>
+    </form>
+    {% else %}
+    <div class="empty-state">
+        <p>Create an event first, then return here to add categories.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

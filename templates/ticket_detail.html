@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="detail-layout">
+    <article class="panel">
+        <div class="panel-head">
+            <div>
+                <p class="ticket-code">{{ ticket.ticket_code }}</p>
+                <h2>{{ ticket.event_name }}</h2>
+            </div>
+            <span class="{{ ticket.status_badge_class() }}">{{ ticket.status }}</span>
+        </div>
+
+        <div class="meta-grid">
+            <div class="meta-item"><span class="meta-label">Category</span><strong>{{ ticket.category_name }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Customer</span><strong>{{ ticket.customer_name }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Price</span><strong>{{ ticket.sale_price_display() }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Date</span><strong>{{ ticket.event_date }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Time</span><strong>{{ ticket.start_time }} - {{ ticket.end_time }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Location</span><strong>{{ ticket.location }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Phone</span><strong>{{ ticket.phone_display() }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Email</span><strong>{{ ticket.email_display() }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Sold At</span><strong>{{ ticket.sold_at }}</strong></div>
+            <div class="meta-item"><span class="meta-label">Checked In</span><strong>{{ ticket.checked_in_display() }}</strong></div>
+            <div class="meta-item"><span class="meta-label">QR Data</span><strong>{{ ticket.qr_data }}</strong></div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h2>Sale Record</h2>
+        </div>
+        {% if has_sale %}
+            {% match ticket.sale %}
+            {% when Some with (sale) %}
+            <div class="meta-grid">
+                <div class="meta-item"><span class="meta-label">Payment Method</span><strong>{{ sale.payment_method }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Sold By</span><strong>{{ sale.sold_by }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Amount</span><strong>{{ sale.amount_display() }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Timestamp</span><strong>{{ sale.sold_at }}</strong></div>
+            </div>
+            {% when None %}
+            {% endmatch %}
+        {% else %}
+        <div class="empty-state">
+            <p>No sale record was found for this ticket.</p>
+        </div>
+        {% endif %}
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h2>Check-In Record</h2>
+        </div>
+        {% if has_checkin %}
+            {% match ticket.checkin %}
+            {% when Some with (checkin) %}
+            <div class="meta-grid">
+                <div class="meta-item"><span class="meta-label">Checked In By</span><strong>{{ checkin.checked_in_by }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Gate</span><strong>{{ checkin.gate_name }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Checked In At</span><strong>{{ checkin.checked_in_at }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Note</span><strong>{% match checkin.note %}{% when Some with (note) %}{{ note }}{% when None %}No note{% endmatch %}</strong></div>
+            </div>
+            {% when None %}
+            {% endmatch %}
+        {% else %}
+        <div class="empty-state">
+            <p>This ticket has not been used yet.</p>
+        </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

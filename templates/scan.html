@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid-two">
+    <article class="panel form-panel">
+        <div class="panel-head">
+            <h2>Scan / Check-In</h2>
+        </div>
+
+        {% if errors.len() > 0 %}
+        <div class="alert">
+            {% for error in errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if has_outcome %}
+        <div class="scan-result {{ outcome_class }}">{{ outcome_message }}</div>
+        {% endif %}
+
+        <form class="form-grid" method="post" action="/scan">
+            <div class="field field-wide">
+                <label for="ticket_code">Ticket Code / QR Value</label>
+                <input id="ticket_code" name="ticket_code" value="{{ form.ticket_code }}" autofocus required>
+            </div>
+            <div class="field">
+                <label for="checked_in_by">Checked In By</label>
+                <input id="checked_in_by" name="checked_in_by" value="{{ form.checked_in_by }}" required>
+            </div>
+            <div class="field">
+                <label for="gate_name">Gate Name</label>
+                <input id="gate_name" name="gate_name" value="{{ form.gate_name }}" required>
+            </div>
+            <div class="field field-wide">
+                <label for="note">Note</label>
+                <textarea id="note" name="note" rows="4">{{ form.note }}</textarea>
+            </div>
+            <div class="form-actions">
+                <button class="button" type="submit">Validate Entry</button>
+            </div>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h2>Ticket Preview</h2>
+        </div>
+
+        {% if has_ticket %}
+            {% match ticket %}
+            {% when Some with (ticket_detail) %}
+            <div class="meta-grid">
+                <div class="meta-item"><span class="meta-label">Ticket</span><strong>{{ ticket_detail.ticket_code }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Event</span><strong>{{ ticket_detail.event_name }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Category</span><strong>{{ ticket_detail.category_name }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Guest</span><strong>{{ ticket_detail.customer_name }}</strong></div>
+                <div class="meta-item"><span class="meta-label">Status</span><strong><span class="{{ ticket_detail.status_badge_class() }}">{{ ticket_detail.status }}</span></strong></div>
+                <div class="meta-item"><span class="meta-label">Checked In</span><strong>{{ ticket_detail.checked_in_display() }}</strong></div>
+            </div>
+            {% when None %}
+            {% endmatch %}
+        {% else %}
+        <div class="empty-state">
+            <p>Scan a ticket to see validation details here.</p>
+        </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

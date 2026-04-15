@@ -1,12 +1,26 @@
-use axum::{routing::get, Router};
+use askama::Template;
+use axum::{
+    http::StatusCode,
+    response::{Html, IntoResponse, Response},
+    Router,
+};
 
 pub mod reports;
 pub mod tickets;
 
 pub fn router() -> Router {
-    Router::new().route("/", get(index))
+    Router::new()
+        .merge(reports::router())
+        .merge(tickets::router())
 }
 
-async fn index() -> &'static str {
-    "Hello Rusticket"
+pub fn render_template<T: Template>(template: &T) -> Response {
+    match template.render() {
+        Ok(html) => Html(html).into_response(),
+        Err(error) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            format!("Template rendering failed: {error}"),
+        )
+            .into_response(),
+    }
 }

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-head">
+        <h2>Sell Ticket</h2>
+        <a class="button button-secondary" href="/tickets">View sold tickets</a>
+    </div>
+
+    {% if errors.len() > 0 %}
+    <div class="alert">
+        {% for error in errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if success_message != "" %}
+    <div class="success-banner">{{ success_message }}</div>
+    {% endif %}
+
+    {% if has_events && has_categories %}
+    <form class="form-grid" method="post" action="/tickets/sell">
+        <div class="field">
+            <label for="event_id">Event</label>
+            <select id="event_id" name="event_id" required>
+                <option value="0">Choose an event</option>
+                {% for event in events %}
+                <option value="{{ event.id }}" {% if form.event_id == event.id %}selected{% endif %}>{{ event.display_name() }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="category_id">Category</label>
+            <select id="category_id" name="category_id" required>
+                <option value="0">Choose a category</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if form.category_id == category.id %}selected{% endif %}>{{ category.display_name() }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="customer_name">Customer Name</label>
+            <input id="customer_name" name="customer_name" value="{{ form.customer_name }}" required>
+        </div>
+
+        <div class="field">
+            <label for="customer_phone">Phone</label>
+            <input id="customer_phone" name="customer_phone" value="{{ form.customer_phone }}">
+        </div>
+
+        <div class="field">
+            <label for="customer_email">Email</label>
+            <input id="customer_email" name="customer_email" type="email" value="{{ form.customer_email }}">
+        </div>
+
+        <div class="field">
+            <label for="payment_method">Payment Method</label>
+            <select id="payment_method" name="payment_method" required>
+                <option value="">Choose payment method</option>
+                {% for method in payment_methods %}
+                <option value="{{ method.value }}" {% if method.selected %}selected{% endif %}>{{ method.value }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="sold_by">Sold By</label>
+            <input id="sold_by" name="sold_by" value="{{ form.sold_by }}" placeholder="Admin name" required>
+        </div>
+
+        <div class="form-actions">
+            <button class="button" type="submit">Generate Ticket</button>
+        </div>
+    </form>
+    {% else %}
+    <div class="empty-state">
+        <p>Create at least one event and one category before selling tickets.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

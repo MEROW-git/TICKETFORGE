@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="reports-grid">
+    <article class="panel">
+        <div class="panel-head"><h2>Tickets by Event</h2></div>
+        <div class="report-list">
+            {% for row in reports.tickets_by_event %}
+            <div class="report-row"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head"><h2>Tickets by Category</h2></div>
+        <div class="report-list">
+            {% for row in reports.tickets_by_category %}
+            <div class="report-row"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head"><h2>Sold vs Checked-In</h2></div>
+        <div class="report-list">
+            {% for row in reports.sold_vs_checked_in %}
+            <div class="report-row"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head"><h2>Revenue by Category</h2></div>
+        <div class="report-list">
+            {% for row in reports.revenue_by_category %}
+            <div class="report-row"><span>{{ row.label }}</span><strong>{{ row.amount_display() }}</strong></div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head"><h2>Revenue by Event</h2></div>
+        <div class="report-list">
+            {% for row in reports.revenue_by_event %}
+            <div class="report-row"><span>{{ row.label }}</span><strong>{{ row.amount_display() }}</strong></div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel panel-wide">
+        <div class="panel-head"><h2>Remaining Tickets by Category</h2></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Limit</th>
+                        <th>Sold</th>
+                        <th>Remaining</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in reports.remaining_by_category %}
+                    <tr>
+                        <td>{{ row.label }}</td>
+                        <td>{{ row.quantity_limit }}</td>
+                        <td>{{ row.sold }}</td>
+                        <td>{{ row.remaining }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

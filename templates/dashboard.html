@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">Total Tickets</span>
+        <strong class="stat-value">{{ stats.total_tickets }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Total Sold</span>
+        <strong class="stat-value">{{ stats.total_sold }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Checked In</span>
+        <strong class="stat-value">{{ stats.total_checked_in }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">Remaining Capacity</span>
+        <strong class="stat-value">{{ stats.total_remaining }}</strong>
+    </article>
+    <article class="stat-card stat-card-accent">
+        <span class="stat-label">Revenue</span>
+        <strong class="stat-value">{{ stats.revenue_display() }}</strong>
+    </article>
+</section>
+
+<section class="grid-two">
+    <article class="panel">
+        <div class="panel-head">
+            <h2>Recent Sales</h2>
+            <a class="button button-secondary" href="/tickets">View tickets</a>
+        </div>
+        {% if has_recent_sales %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Event</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Sold At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in stats.recent_sales %}
+                    <tr>
+                        <td><a href="/tickets/{{ item.id }}">{{ item.ticket_code }}</a></td>
+                        <td>{{ item.event_name }}</td>
+                        <td>{{ item.customer_name }}</td>
+                        <td><span class="{{ item.status_badge_class() }}">{{ item.status }}</span></td>
+                        <td>{{ item.sold_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No ticket sales yet. Start by creating an event, adding categories, and selling the first ticket.</p>
+        </div>
+        {% endif %}
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h2>Recent Check-Ins</h2>
+            <a class="button button-secondary" href="/scan">Open scanner</a>
+        </div>
+        {% if has_recent_checkins %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Event</th>
+                        <th>Guest</th>
+                        <th>Gate</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in stats.recent_checkins %}
+                    <tr>
+                        <td>{{ item.ticket_code }}</td>
+                        <td>{{ item.event_name }}</td>
+                        <td>{{ item.customer_name }}</td>
+                        <td>{{ item.gate_name }}</td>
+                        <td>{{ item.checked_in_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No customers have checked in yet.</p>
+        </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

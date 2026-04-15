@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h2>Ticket Categories</h2>
+        <a class="button" href="/categories/new">Create Category</a>
+    </div>
+
+    {% if has_categories %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Limit</th>
+                    <th>Sold</th>
+                    <th>Remaining</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.event_name }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.price_display() }}</td>
+                    <td>{{ category.quantity_limit }}</td>
+                    <td>{{ category.sold_count }}</td>
+                    <td>{{ category.remaining_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No categories yet. Add categories after creating an event.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

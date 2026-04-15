@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Rusticket Events</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/">Rusticket Events</a>
+            <p class="brand-copy">Local event ticketing, sales, and entrance control for campus teams and small venues.</p>
+
+            <nav class="nav">
+                <a class="nav-link {% if active_page == "dashboard" %}is-active{% endif %}" href="/">Dashboard</a>
+                <a class="nav-link {% if active_page == "events" %}is-active{% endif %}" href="/events">Events</a>
+                <a class="nav-link {% if active_page == "categories" %}is-active{% endif %}" href="/categories">Categories</a>
+                <a class="nav-link {% if active_page == "tickets" %}is-active{% endif %}" href="/tickets">Tickets</a>
+                <a class="nav-link {% if active_page == "sell" %}is-active{% endif %}" href="/tickets/sell">Sell Ticket</a>
+                <a class="nav-link {% if active_page == "scan" %}is-active{% endif %}" href="/scan">Scan / Check-In</a>
+                <a class="nav-link {% if active_page == "reports" %}is-active{% endif %}" href="/reports">Reports</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="page-header">
+                <p class="eyebrow">Local event operations</p>
+                <h1>{{ page_title }}</h1>
+            </header>
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
